@@ -1,0 +1,49 @@
+h1. Welcome to the DATM-MOM6-CICE5 wiki!
+
+This is a NEMS App coupling a data ATM, MOM6 and CICE5
+
+h2. Components 
+
+This coupled app points to the following components via submodules: 
+
+|_. Components |_.  Repo |
+| NEMS | https://github.com/NOAA-EMC/NEMS |
+| DATM | https://github.com/NOAA-EMC/NEMSdatm |
+| CICE_SRC |https://github.com/NOAA-EMC/CICE5|
+| FMS |  https://github.com/NOAA-EMC/FMS      |
+| MOM6 |  https://github.com/NOAA-EMC/MOM6-interface  |
+| --/src/MOM6 |https://github.com/NOAA-EMC/MOM6 |
+| --/src/mkmf |  https://github.com/NOAA-EMC/mkmf|
+| FMS |  https://github.com/NOAA-EMC/FMS      |
+
+h2. To Clone the Repo 
+
+<pre>
+git clone https://github.com/NOAA-EMC/DATM-MOM6-CICE5 <Local Dir Name>
+cd <Local Dir Name> 
+git submodule update --init --recursive
+</pre>
+
+
+h2. To Compile the Coupled Model  
+
+<pre>
+cd NEMS 
+make app=coupled_DATM_MOM6_CICE  build 
+</pre>
+
+h2. To Run Compsets
+
+<pre>
+./NEMS/NEMSCompsetRun -f 
+</pre>
+
+There are currently three compsets 
+* A mediator cold start run sequence that will generate the mediator restart files which will allow the models to run sequentially
+* A 3 day run 
+* A hot start that starts from restarts from each model at day 1 and runs for 2 days. This should replicate the the output at day 3 as the 3 day test (currently does not).  
+
+h2. Helpful Links
+
+* "NEMS documentation":https://noaa-emc.github.io/NEMS_doc/index.html
+* "Description of DATM Inputs":https://github.com/NOAA-EMC/NEMSdatm/wiki/DATM-Input-File-Descriptions
