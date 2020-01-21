@@ -36,3 +36,18 @@ In MOM6/src/mkmf/templates/{$MACHINE_ID}-intel.mk in the FLAGS section set:
 `DEBUG = Y`
 
 
+
+### How to get a text output of profile timings 
+
+There is an option to print out text summary of output timings (ie no need for Java/Eclipse/Cupid installs).  The [reference manual](http://www.earthsystemmodeling.org/esmf_releases/last_built/ESMF_refdoc/node6.html#SECTION060132200000000000000) describes two new environment variables to turn on the profile summary output:
+
+`export ESMF_RUNTIME_PROFILE=ON`
+
+`export ESMF_RUNTIME_PROFILE_OUTPUT=SUMMARY`
+
+If you are using a NEMS app these should likely be added in compsets/*.input  fv3_prep section. 
+
+Note, your job must complete for the summary table to be written so make sure to adjust the wall clock or runtime. 
+
+In your run directory <path>/rtgen.*/tmp/<test directory>/  there will be a file ESMF_Profile.summary which you can then use to check load balance and run times of different components.
+
