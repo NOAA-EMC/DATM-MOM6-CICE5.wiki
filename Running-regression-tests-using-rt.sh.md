@@ -4,6 +4,7 @@
 - Build + Run
 - Run only (workaround)
 - Supports Rocoto and ecFlow workflow managers
+- Available on Hera and Orion
 - ./rt.sh -f to run full regression test
 - Regression test root directory: DATM-MOM6-CICE5/tests
 
@@ -57,11 +58,14 @@
 ## Default Directories specified in rt.sh
 * Baseline directory (RTPWD)
      * Hera: /scratch1/NCEPDEV/nems/emc.nemspara/RT/DATM-MOM6-CICE5/develop-YYYYMMDD
+     * Orion: /work/noaa/stmp/libin/RT/DATM-MOM6-CICE5/develop-YYYYMMDD
 * Run directory root (RUNDIR_ROOT)
-     * RUNDIR_ROOT=/scratch1/NCEPDEV/stmp2/${USER}/S2S_RT/rt_$$
+     * Hera: RUNDIR_ROOT=/scratch1/NCEPDEV/stmp2/${USER}/S2S_RT/rt_$$
+     * Orion: RUNDIR_ROOT=/work/noaa/stmp/${USER}/test/${USER}/S2S_RT/rt_$$
      * RUNDIR=${RUNDIR_ROOT}/${TEST_NAME}
 * New baseline directory (NEW_BASELINE)
     * Hera: /scratch1/NCEPDEV/stmp4/${USER}/S2S_RT/REGRESSION_TEST_INTEL
+    * Orion: /work/noaa/stmp/${USER}/test/${USER}/S2S_RT/REGRESSION_TEST_INTEL
 
 ## Build
 * Triggered by COMPILE row in rt.conf with specified \<appBuilder-name\>
@@ -89,7 +93,7 @@
 
 ## Run Full Regression Tests
 * If you make code changes that are not expected to change simulation results, you can run full regression tests afterward to demonstrate your changes do not break anything
-* Currently, there are 4 standard regression tests on Hera
+* Currently, there are 4 standard regression tests on Hera and Orion
 * In DATM-MOM6-CICE5/tests/ directory, use any one of the following:
     * $ ./rt.sh -f >output 2>&1 &
     * $ ./rt.sh -f -e (use ecFlow)
