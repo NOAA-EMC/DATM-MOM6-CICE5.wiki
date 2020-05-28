@@ -123,7 +123,7 @@
    * Hera: RegressionTests_hera.intel.log, Compile_hera.intel.log
    * Orion: RegressionTests_orion.intel.log, Compile_orion.intel.log
 * ./rt.sh >output 2>&1 &: output of rt.sh
-* Log files in log_hera.intel/ and log_orion.inte/
+* Log files in log_hera.intel/ and log_orion.intel/
     * compile_*.log: output of compile.sh and GNUmakefile
     * run_*.log: output of run_test.sh
 * Run directory RUNDIR_ROOT/
