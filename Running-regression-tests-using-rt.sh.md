@@ -131,3 +131,7 @@
     * <test-name> subdir: contains all files necessary for simulation, e.g., sbatch job_card
     * run_test*.env: exported environment variables, e.g., MACHINE_ID, RTPWD, PATHRT, ACCNR, QUEUE.
     * QUEUE is set to batch in rt.sh
+
+## How to run the two optional tests
+* Two optional tests are available to make longer runs (20 days of model integration). The first one uses CFSR forcing and the second one uses GEFS forcing.
+    * $ ./rt.sh -k -l rt_20d.conf
