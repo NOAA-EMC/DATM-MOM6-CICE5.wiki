@@ -135,3 +135,9 @@
 ## How to run the two optional tests
 * Two optional tests are available to make longer runs (20 days of model integration). The first one uses CFSR forcing and the second one uses GEFS forcing.
     * $ ./rt.sh -k -l rt_20d.conf
+* The two optional tests can be modified to change the lengths of runs. For example, to make a 35-day run using the CFSR forcing:
+    * Make the following changes in DATM-MOM6-CICE5/tests/tests/cpld_datm_mom6_cice5_20d_cfsr:
+       * from DAYS="20" to DAYS="35"
+       * from FHMAX="480" to FHMAX="840"
+       * from WLCLK=240 to WLCLK=480
+    * Use the same command: $ ./rt.sh -k -l rt_20d.conf
