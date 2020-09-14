@@ -141,3 +141,7 @@
        * from FHMAX="480" to FHMAX="840"
        * from WLCLK=240 to WLCLK=480
     * Use the same command: $ ./rt.sh -k -l rt_20d.conf
+
+## How to run the 1-degree MOM6-CICE5 tests in the regression test system
+* In order to compile the CICE5 code for the 1-degree resolution, the compilation script used for the 1-degree case (comp_ice.backend_100) is created in the parm/ directory. In the tests/rt_1degree.sh script file, "comp_ice.backend_100" is copied to DATM-MOM6-CICE5/CICE directory before the compilation process begins. The following command is used to run the 4 cases using 1-degree MOM6 and CICE5 components: 
+    * $ ./rt_1degree.sh -k -l rt_1degree.conf
